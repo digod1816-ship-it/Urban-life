@@ -497,6 +497,17 @@
   }
 
   U.init = async function () {
+        for (const name of [
+      "engine", "world", "vehicles",
+      "character", "controls", "missions"
+    ]) {
+      if (!U[name] || typeof U[name].init !== "function") {
+        throw new Error(
+          "Módulo não inicializado: " + name +
+          ". Confira se o arquivo está completo."
+        );
+      }
+        }
     if (initialized) return;
 
     U.engine.init();
